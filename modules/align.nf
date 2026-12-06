@@ -80,7 +80,7 @@ process MAKE_BEDFILE {
 }
 
 process BEDTOOLS_COV {
-    container 'docker.io/biocontainers/bedtools:v2.27.1dfsg-4-deb_cv1'
+    container 'quay.io/biocontainers/bedtools:2.31.1--h13024bc_3'
 
     publishDir "${params.outdir}/02-coverage", mode: 'copy', pattern: '*hist.tsv'
     publishDir "${params.outdir}/logs", mode: 'copy', pattern: '*.bed'
@@ -107,7 +107,7 @@ process BEDTOOLS_COV {
 }
 
 process BEDTOOLS_COMPLEMENT {
-    container 'docker.io/biocontainers/bedtools:v2.27.1dfsg-4-deb_cv1'
+    container 'quay.io/biocontainers/bedtools:2.31.1--h13024bc_3'
 
     input:
         path(bed) 
