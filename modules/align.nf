@@ -10,7 +10,7 @@ process DORADO_ALIGN {
         tuple val(sample), path(ref), path(reads)
 
     output:
-        tuple val(sample), path("${sample}.align.bam"), path("${sample}.align.bam.bai"), emit: bam
+        tuple val(sample), path("${sample}.align.bam"), path("${sample}.align.bam.{bai,csi}"), emit: bam
         path "versions.txt", emit: versions
 
     script:
@@ -32,7 +32,7 @@ process DORADO_ALIGN {
         exit 1
     fi
 
-    samtools index -@ ${task.cpus} ${sample}.align.bam
+    index-bam.sh ${sample}.align.bam ${task.cpus}
 
     cat <<-END_VERSIONS > versions.txt
     ${task.process}: minimap2 v\$(minimap2 --version)
@@ -50,12 +50,12 @@ process SAMTOOLS_INDEX {
         tuple val(sample), path(bam)
 
     output:
-        tuple val(sample), path(bam), path("*.bai"), emit: bam
+        tuple val(sample), path(bam), path("*.{bai,csi}"), emit: bam
         path "versions.txt", emit: versions
 
     script:
     """
-    samtools index -@ ${task.cpus} ${bam}
+    index-bam.sh ${bam} ${task.cpus}
 
     cat <<-END_VERSIONS > versions.txt
     ${task.process}: samtools v\$(samtools --version | head -n 1 | sed 's/^samtools //')

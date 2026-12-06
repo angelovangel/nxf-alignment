@@ -686,11 +686,11 @@ def render_output_section(args):
     if args.flagstat:
         align_subdirs = [
             ('*.align.bam', 'Coordinate-sorted alignment files (BAM).'),
-            ('*.align.bam.bai', 'BAM indices for random access and visualization.')
+            ('*.align.bam.bai / .csi', 'BAM indices for random access and visualization (CSI when a contig exceeds 512 Mb).')
         ]
         if args.phasestats:
             align_subdirs.insert(2, ('*.ht.bam', 'Haplotagged BAM files (phased reads tagged with HP tag).'))
-            align_subdirs.insert(3, ('*.ht.bam.bai', 'Indices for haplotagged BAM files.'))
+            align_subdirs.insert(3, ('*.ht.bam.bai / .csi', 'Indices for haplotagged BAM files.'))
             
         outputs.append(('01-align/', 'Alignment results including sorted BAM files and coordinate indices.', align_subdirs))
         

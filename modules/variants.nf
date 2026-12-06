@@ -293,7 +293,7 @@ process VCF_ANNOTATE_REPORT {
 process VCF_PHASE {
     container 'docker.io/tianjie16/whatshap:2.8'
     publishDir "${params.outdir}/03-variants/phasing", mode: 'copy', pattern: "*.{vcf.gz,vcf.gz.tbi,gtf}"
-    publishDir "${params.outdir}/01-align", mode: 'copy', pattern: "*.{ht.bam,ht.bam.bai}"
+    publishDir "${params.outdir}/01-align", mode: 'copy', pattern: "*.{ht.bam,ht.bam.bai,ht.bam.csi}"
     tag "${vcf.simpleName}"
 
     input:
@@ -304,7 +304,7 @@ process VCF_PHASE {
     output:
     tuple val(sample), path("${sample}.phase.{vcf.gz,vcf.gz.tbi}"), path("${sample}.phase.gtf")
     path("${sample}.phase.tsv"), emit: ch_vcfphase_stats
-    tuple path("${sample}.ht.bam"), path("${sample}.ht.bam.bai")
+    tuple path("${sample}.ht.bam"), path("${sample}.ht.bam.{bai,csi}")
     path "versions.txt", emit: versions
 
     script:
@@ -332,7 +332,7 @@ process VCF_PHASE {
     --output-threads ${task.cpus} \
     ${sample}.phase.vcf.gz $bam
 
-    samtools index -@ ${task.cpus} ${sample}.ht.bam
+    index-bam.sh ${sample}.ht.bam ${task.cpus}
 
     cat <<-END_VERSIONS > versions.txt
     ${task.process}: whatshap v\$(whatshap --version)
